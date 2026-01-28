@@ -1,0 +1,26 @@
+@"
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# Conda / venv
+env/
+venv/
+.conda/
+*.conda
+
+# Data / db (OPTIONAL: comment out if you WANT to upload them)
+# *.db
+# data/
+
+# OS
+Thumbs.db
+.DS_Store
+"@ | Out-File -Encoding utf8 .gitignore
