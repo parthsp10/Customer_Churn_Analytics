@@ -1,124 +1,62 @@
-# Customer Churn Analytics & Prediction
+# Customer Churn Analytics
+An end-to-end churn analytics and prediction system to identify at-risk customers and enable proactive retention actions.
+
+![Python](https://img.shields.io/badge/Python-3.11-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-orange) ![Status](https://img.shields.io/badge/status-complete-brightgreen)
 
 ## Project Overview
-Customer churn is one of the biggest challenges for subscription-based businesses.  
-This project builds an **end-to-end churn analytics and prediction system** that helps a company **identify customers at risk of churn and take proactive retention actions**.
+Customer churn is one of the biggest challenges for subscription-based businesses. This project builds a machine learning pipeline to identify customers at risk of churn and take proactive retention actions. Designed to mirror a real-world applied data science workflow, it utilizes Python and SQL. The end result emphasizes actionable business insights and explainability, not just theoretical model accuracy.
 
-The project is designed to mirror a **real-world applied data science workflow**, using **Python + SQL**, and emphasizes **business insights**, not just model accuracy.
+## Results
+| Metric | Logistic Regression | Random Forest |
+|--------|--------------------:|-------------:|
+| Accuracy | 0.807 | 0.776 |
+| Precision | 0.658 | 0.566 |
+| Recall | 0.567 | 0.676 |
+| F1 Score | 0.609 | 0.616 |
+| ROC-AUC | 0.842 | 0.840 |
+| CV ROC-AUC | 0.848 | 0.840 |
 
-## Dataset
+Random Forest was selected as the final model due to higher recall — minimizing missed churners is the primary business objective.
 
-The project uses the **Telco Customer Churn dataset**, a publicly available dataset
-commonly used for churn analysis and customer behavior modeling.
+## Project Structure
+```text
+Customer_Churn_Analytics/
+├── data/               # Raw and processed datasets
+├── db/                 # SQLite database
+├── figures/            # Generated visualizations
+├── models/             # Saved model files (.pkl)
+├── notebooks/
+│   ├── 01_data_ingestion.ipynb
+│   ├── 02_eda.ipynb
+│   ├── 03_feature_engineering.ipynb
+│   └── 04_modeling.ipynb
+├── requirements.txt
+└── readme.md
+```
 
-- Source: IBM Sample Data (Kaggle)
-- Records: ~7,000 customers
-- Target variable: `Churn` (Yes / No)
-- Data includes:
-  - Customer demographics
-  - Account information
-  - Subscribed services
-  - Billing and payment details
+## Setup & Reproduction
+```bash
+git clone https://github.com/parthsp10/Customer_Churn_Analytics.git
+cd Customer_Churn_Analytics
+conda create -n churn-analytics python=3.11
+conda activate churn-analytics
+pip install -r requirements.txt
+jupyter notebook
+```
+Then run notebooks 01 through 04 in order.
 
-The dataset represents a realistic telecom subscription scenario and is well-suited
-for demonstrating churn prediction and retention analysis.
-
-## Business Objective
-- Predict which customers are likely to churn
-- Understand **why customers churn**
-- Enable **proactive retention strategies** instead of reactive analysis
-- Support business decisions with data-driven insights
-
-## Key Questions Answered
-- Who is most likely to churn?
-- Which services and customer behaviors increase churn?
-- Does customer tenure reduce churn risk?
-- Which model performs best for churn prediction?
-- How can the business act on these predictions?
-
-## Tech Stack
-**Programming & Analysis**
-- Python (pandas, numpy, scikit-learn, matplotlib, seaborn)
-- SQL (SQLite)
-
-**Environment & Tools**
-- VS Code
-- Miniconda
-- Jupyter Notebooks
-- SQLite database
-
-## Project Notebooks
-
-### Notebook 1 – Data Ingestion
-- Loaded a real-world customer churn dataset
-- Stored data in a SQLite database
-- Ensured reproducibility and clean schema design
-
-### Notebook 2 – SQL-Based Exploratory Data Analysis
-- Performed EDA using **SQL queries**
-- Analyzed:
-  - Churn rate by contract type
-  - Churn vs tenure
-  - Churn vs monthly charges
-- Answered business questions directly using SQL
-
-### Notebook 3 – Feature Engineering
-- Cleaned and encoded categorical variables
-- Created model-ready features
-- Exported engineered dataset for modeling
-
-### Notebook 4 – (1) Baseline Modeling
-- Built a **Logistic Regression** model
-- Used feature scaling and proper train/test split
-- Evaluated with:
-  - Accuracy
-  - Precision
-  - Recall
-  - F1 Score
-  - ROC-AUC
-
-### (2) Advanced Modeling & Comparison
-- Trained a **Random Forest** model
-- Handled class imbalance using class weighting
-- Compared models side-by-side
-- Selected Random Forest based on **business-relevant metrics**
-
-### (3) Business Insights & Action Plan
-- Generated churn probability scores
-- Segmented customers into:
-  - Low Risk
-  - Medium Risk
-  - High Risk
-- Identified key churn drivers using feature importance
-- Created a **high-risk customer target list** for retention campaigns
-- Translated model output into **clear business actions**
-
-## Model Performance Summary
-- Logistic Regression provided a strong, interpretable baseline
-- Random Forest improved **Recall** and **ROC-AUC**
-- Recall was prioritized to minimize missed churners
-- Random Forest selected as final model due to better business alignment
+## Key Visualizations
+- Confusion Matrix
+- ROC Curve Comparison
+- Feature Importance (Top 15)
+- Churn Probability Distribution
+- SHAP Summary Plot
 
 ## Key Business Insights
-- Customers on month-to-month contracts churn more
-- Short-tenure customers are at higher risk
-- Higher monthly charges increase churn probability
-- Lack of bundled services correlates with higher churn
+- Customers on month-to-month contracts are at highest risk, indicating a need for incentives toward longer commitments.
+- The highest churn risk exists within the first six months, making this the critical window for engagement programs.
+- Higher monthly charges elevate churn probability, emphasizing the necessity of targeted loyalty discounts for high-value users.
+- Lack of bundled features (especially tech support and security) correlates with higher churn, surfacing cross-selling opportunities.
 
-## Business Actions Enabled
-- Immediate retention offers for high-risk customers
-- Proactive engagement for medium-risk customers
-- Upsell and loyalty programs for low-risk customers
-- Data-driven targeting to maximize retention ROI
-
-## Final Outcome
-This project demonstrates the ability to:
-- Build an end-to-end data pipeline
-- Use SQL and Python together effectively
-- Apply machine learning in a business context
-- Communicate insights clearly to non-technical stakeholders
-
-## ToDo Enhancements For Future
-- Deploy a Streamlit dashboard
-- Automate retraining pipeline
-- Integrate with live customer data
+## Skills Demonstrated
+Python (pandas, numpy, scikit-learn, matplotlib, seaborn, SHAP), SQL & SQLite, Exploratory Data Analysis, Feature Engineering, Classification Modeling, Model Evaluation & Cross-Validation, Explainable AI (SHAP), Business Insight Communication
