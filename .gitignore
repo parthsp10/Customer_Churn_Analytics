@@ -1,8 +1,10 @@
-@"
 # Python
 __pycache__/
 *.pyc
 *.pyo
+*.egg-info/
+dist/
+build/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -16,11 +18,18 @@ venv/
 .conda/
 *.conda
 
-# Data / db (OPTIONAL: comment out if you WANT to upload them)
-# *.db
-# data/
+# Serialized models — security risk; regenerate via pipeline
+*.pkl
+*.joblib
+
+# Database — regenerate via pipeline
+*.db
 
 # OS
 Thumbs.db
 .DS_Store
-"@ | Out-File -Encoding utf8 .gitignore
+
+# IDE
+.idea/
+*.swp
+*.swo
